@@ -26,20 +26,21 @@
   const togglePanelBtn = document.getElementById('togglePanelBtn');
   const searchSuggestionsEl = document.getElementById('searchSuggestions');
   const labelsToggleEl = document.getElementById('labelsToggle');
-  const aiKeyEl = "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";
-  // const aiKeyEl = document.getElementById('aiKey');
-  const aiBtnEl = document.getElementById('aiAnalyzeBtn');
-  const aiOutputEl = document.getElementById('aiOutput');
+  // Client-side AI is disabled because static sites cannot protect API credentials.
+  const aiKeyEl = null;
+  const aiBtnEl = null;
+  const aiOutputEl = null;
   const radiusKmEl = document.getElementById('radiusKm');
   const radiusSliderEl = document.getElementById('radiusSlider');
   const radiusValueEl = document.getElementById('radiusValue');
   // AI dock elements
-  const aiDock = document.getElementById('aiDock');
-  const toggleAiDockBtn = document.getElementById('toggleAiDockBtn');
-  const closeAiDockBtn = document.getElementById('closeAiDock');
-  const aiDockKeyEl = document.getElementById('aiDockKey');
-  const aiDockAnalyzeEl = document.getElementById('aiDockAnalyze');
-  const aiDockOutputEl = document.getElementById('aiDockOutput');
+  const aiDock = null;
+  const toggleAiDockBtn = null;
+  const closeAiDockBtn = null;
+  const aiDockKeyEl = null;
+  const aiDockAnalyzeEl = null;
+  const aiDockOutputEl = null;
+  try { localStorage.removeItem('openrouter_key'); } catch {}
   // Stats mini card elements
   const statsMiniEl = document.getElementById('statsMini');
   const statsMiniCloseEl = document.getElementById('statsMiniClose');
@@ -1148,50 +1149,8 @@ Given the climate summary below for a place in Morocco, state the likely environ
 
 Data:\n${dataBlock}`;
   }
-  async function callOpenRouter(prompt){
-    const apiKey = (aiKeyEl.value || localStorage.getItem('openrouter_key') || '').trim();
-    if (!apiKey) throw new Error('Missing OpenRouter API key');
-    const headers = {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-      'X-Title': 'Morocco Water Analysis'
-    };
-    try {
-      if (typeof location?.origin === 'string' && /^https?:\/\//.test(location.origin)){
-        headers['HTTP-Referer'] = location.origin;
-      }
-    } catch {}
-    async function requestOnce(maxTokens){
-      const body = {
-        model: 'openai/gpt-5-chat',
-        max_tokens: maxTokens,
-        temperature: 0.2,
-        messages: [ { role: 'user', content: prompt } ]
-      };
-      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST', headers, body: JSON.stringify(body)
-      });
-      if (!res.ok){
-        const status = res.status;
-        let errText = '';
-        try { errText = await res.text(); } catch {}
-        const msg = `AI request failed (${status}) ${errText?.slice(0,200)}`;
-        const e = new Error(msg); e.status = status; e.details = errText; throw e;
-      }
-      const json = await res.json();
-      const text = json?.choices?.[0]?.message?.content || '';
-      return text.trim();
-    }
-    try {
-      return await requestOnce(400);
-    } catch (e){
-      // Retry with fewer tokens if credit/limit error (402)
-      if (e?.status === 402){
-        try { return await requestOnce(200); } catch {}
-        throw new Error('Payment or token limit error. Try fewer tokens or add credits.');
-      }
-      throw e;
-    }
+  async function callOpenRouter(){
+    throw new Error('Client-side AI analysis has been disabled for security.');
   }
   function setAiOutput(msg){ aiOutputEl.textContent = msg || '—'; }
 
