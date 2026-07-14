@@ -4,8 +4,6 @@ let climateChart;
   appState.lastSampleCount = 0;
   appState.lastRadiusKm = 0;
   appState.lastAiRaw = '';
-  // Configure your OpenRouter API key here. Keep it private.
-  const OPENROUTER_API_KEY = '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';
   const API_PARAMS = 'PRECTOTCORR,T2M,RH2M';
   let API_START = '20170101';
   let API_END   = '20241201';
@@ -797,32 +795,8 @@ Humidity: [simple direction + locally expected value]
 
 `;
     }
-    async function callOpenRouter(prompt){
-      const apiKey = (OPENROUTER_API_KEY || '').trim();
-      if (!apiKey) throw new Error('Missing OpenRouter API key (set OPENROUTER_API_KEY in code)');
-      const headers = {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'X-Title': 'Morocco Climate Stats'
-      };
-      try { if (/^https?:\/\//.test(location.origin)) headers['HTTP-Referer'] = location.origin; } catch {}
-      async function requestOnce(maxTokens){
-        const body = { model: 'openai/gpt-5-chat', max_tokens: maxTokens, temperature: 0.2, messages: [ { role: 'user', content: prompt } ] };
-        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers, body: JSON.stringify(body) });
-  if (!res.ok){ const txt = await res.text().catch(()=> ''); const err = new Error(`AI request failed (${res.status}) ${txt.slice(0,200)}`); err.status = res.status; err.details = txt; throw err; }
-        const json = await res.json();
-        const text = json?.choices?.[0]?.message?.content || '';
-        return text.trim();
-      }
-      try {
-        return await requestOnce(400);
-      } catch (e){
-        if (e?.status === 402){
-          try { return await requestOnce(200); } catch {}
-          throw new Error('Payment or token limit error. Try fewer tokens or add credits.');
-        }
-        throw e;
-      }
+    async function callOpenRouter(){
+      throw new Error('Client-side AI analysis has been disabled for security.');
     }
     function setAiOutput(msg){ const el = document.getElementById('aiOutput'); if (el) el.textContent = msg || '—'; }
     // Helpers to render AI output in a modern card layout
@@ -950,4 +924,3 @@ Humidity: [simple direction + locally expected value]
         }
       });
     }
-    // Note: API key is not collected from UI; set OPENROUTER_API_KEY above.

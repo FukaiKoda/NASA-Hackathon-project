@@ -11,7 +11,6 @@
   <div id="topbar">
   <div class="title">Morocco Map • Interactive UI</div>
   <div class="inline" style="gap:8px">
-    <!-- <button id="toggleAiDockBtn" class="icon-btn" title="AI panel">🤖 AI</button> -->
     <button id="togglePanelBtn">☰ Menu</button>
   </div>
   </div>
@@ -31,7 +30,6 @@
             <option value="layers">Map Layers</option>
             <!-- <option value="selection">Selection Tools</option> -->
             <option value="measure">Measure & Export</option>
-            <!-- <option value="ai">AI Analysis</option> -->
             <option value="climate">Climate Data</option>
           </select>
         </div>
@@ -143,16 +141,6 @@
             </div>
           </div>
 
-          <!-- AI TAB -->
-          <div class="tab-pane" data-tabpane="ai">
-            <div class="subtle" style="margin-bottom:6px">AI analysis</div>
-            <!-- <label for="aiKey">OpenRouter API key</label> -->
-            <!-- <input id="aiKey" type="password" placeholder="Paste your OpenRouter API key" autocomplete="off" /> -->
-            <!-- <div class="small subtle" style="margin-top:6px">Your key is stored locally in this browser.</div> -->
-            <button id="aiAnalyzeBtn" class="btn" style="margin-top:10px">Analyze with AI</button>
-            <div id="aiOutput" class="small mono" style="white-space:pre-wrap; word-break:break-word; max-height:160px; overflow:auto; border:1px dashed var(--border); border-radius:8px; padding:8px; background:rgba(0,0,0,0.02); margin-top:8px">—</div>
-          </div>
-
           <!-- CLIMATE TAB -->
           <div class="tab-pane" data-tabpane="climate">
             <div class="radius-section">
@@ -220,21 +208,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Left AI dock (single-page merged AI) -->
-  <div id="aiDock" aria-live="polite">
-    <div class="head">
-      <div>AI Insights</div>
-      <button class="close" id="closeAiDock">Close</button>
-    </div>
-    <div class="body">
-      <div class="small subtle" style="margin-bottom:6px">Analyze climate for the current point</div>
-      <label for="aiDockKey">OpenRouter API key</label>
-      <input id="aiDockKey" type="password" placeholder="Paste OpenRouter API key" autocomplete="off" />
-      <button id="aiDockAnalyze" class="btn" style="margin-top:10px">Analyze with AI</button>
-      <div id="aiDockOutput" class="small mono" style="white-space:pre-wrap; word-break:break-word; max-height:160px; overflow:auto; border:1px dashed var(--border); border-radius:8px; padding:8px; background:rgba(0,0,0,0.02); margin-top:8px">—</div>
     </div>
   </div>
 
